@@ -1,7 +1,7 @@
 % !TeX program = xelatex
 \documentclass[UTF8,fontset=fandol,11pt,a4paper]{ctexart}
-\usepackage[margin=26mm]{geometry}
-\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hmargin=26mm,vmargin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,float}
 \usepackage[unicode,hidelinks]{hyperref}
 \hypersetup{pdftitle={二的幂模数上本原奇特征标的双窗口二阶矩：谱假设 S 的一个必要条件及其算术归约},pdfauthor={moe}}
 \newtheorem{theorem}{定理}[section]
@@ -27,7 +27,7 @@
 \date{2026 年 11 月 28 日 \quad v1}
 \begin{document}
 \maketitle
-\begin{center}\small 原始 v1 源码归档 DOI \href{https://doi.org/10.5281/zenodo.24628803}{10.5281/zenodo.24628803}。\end{center}
+\begin{center}\small 原始 v1 源码归档 DOI \href{https://doi.org/10.5281/zenodo.24628803}{10.5281/zenodo.24628803} \quad 各归档版本 \href{https://doi.org/10.5281/zenodo.24628802}{10.5281/zenodo.24628802}\end{center}
 \begin{abstract}
 比较模 $q=2^\nu$ 的本原奇特征标在 $q\log q$ 与 $q(\log q)^2$ 两个尺度上的光滑素数二阶矩。我们用两个相邻模数的特征标正交关系写出矩的有限移位公式，求出对角项与奇异级数模型共有的单窗中心。在Jiamin Li 与 Jianya Liu的算子构造下，固定条带参数 $c=1$，广义黎曼猜想与谱假设 S 蕴含每个固定实测试权的双窗矩差趋于零。无条件地，矩差趋零等价于两个算术残差权的显式带符号相关差趋零。用短 Ramanujan 和替换一端或两端时，可计算相关的密度；两端同时保留真实算术残差时的抵消仍然开放。文末给出直接复算公式与样本。
 \end{abstract}
@@ -247,21 +247,24 @@ $|J_\ell(w)|\ll_N H L^{-1/24}(1+|\Im w+\pi\ell/H|)^{-N}$（振荡频率小时直
 定理~\ref{thm:model} 证明此问在同一假设下与 $\Delta_f(q)\to0$ 等价。定理~\ref{thm:sieve} 说明所缺的是两端均为 $u_R$ 的非对角相关在两窗间的带符号总差。若希望只写普通素数，在初始真实非对角和中去掉高次幂的代价为 $o(1)$：每个高次幂端点至多有 $O(1+Y/q)$ 个核非零的伙伴，因而归一化误差至多 $O_f((1+Y/q)Y^{-1/2}\log^3Y)$。这项删除没有估计余下素数对的符号。
 
 取 $1<x<2$ 时 $f(x)=\exp(4-1/((x-1)(2-x)))$，其余处为零。表~\ref{tab:num} 使用 \eqref{eq:orbit} 的等价剩余类计算，保留全部奇素数幂。$\nu=10$ 时脚本还以 \eqref{eq:finite} 的位移和交叉核对。小模数仅检验有限恒等式；定理~\ref{thm:necessary} 的双模数条带条件自 $\nu=16$ 起成立。
-末列为 $\Delta_f(q)-[(D_f+\mathcal M_f)(q,Y_2)-(D_f+\mathcal M_f)(q,Y_1)]$，其中对角项用有限和计算。在相应 GRH 和 S 下，这一列必须趋零。有限样本有正有负，未显示明确的收敛趋势。
+末列为 $\Delta_f(q)-[(D_f+\mathcal M_f)(q,Y_2)-(D_f+\mathcal M_f)(q,Y_1)]$，其中对角项用有限和计算。在相应 GRH 和 S 下，这一列必须趋零。在满足条带条件的 $\nu=16$ 至 $24$ 上，末列绝对值均不超过 $3.5\times10^{-2}$，有正有负，绝对值未呈单调下降。这些有限数据不足以判定极限。计算公式在 $\nu=16$ 处保持一致，分组表示定理的条带条件。
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \caption{固定测试权的双窗矩差与模型残差（六位小数）}\label{tab:num}
 \begin{tabular}{crr}
 \toprule
 $\nu$ & $\Delta_f$（真实） & 真实减模型 \\
 \midrule
+\multicolumn{3}{l}{\textit{仅作有限恒等式校验（条带条件之外）}} \\
 10 & $+0.119631$ & $-0.108533$ \\
 11 & $-0.233126$ & $-0.130358$ \\
 12 & $-0.285240$ & $-0.164754$ \\
 13 & $+0.005626$ & $+0.010473$ \\
 14 & $-0.153181$ & $-0.193682$ \\
 15 & $-0.140298$ & $-0.149874$ \\
+\midrule
+\multicolumn{3}{l}{\textit{满足定理 4.1 的条带条件}} \\
 16 & $+0.029610$ & $-0.006967$ \\
 17 & $-0.027132$ & $-0.000799$ \\
 18 & $-0.041947$ & $+0.034517$ \\

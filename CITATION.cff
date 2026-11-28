@@ -11,6 +11,9 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.24628803"
     description: "Zenodo archive of the GitHub v1 source snapshot"
+  - type: doi
+    value: "10.5281/zenodo.24628802"
+    description: "Concept DOI for all archived versions"
 preferred-citation:
   type: unpublished
   title: "Two-Window Second Moments for Primitive Odd Characters Modulo Powers of Two: A Necessary Condition for Spectral Hypothesis S and Its Arithmetic Reduction"

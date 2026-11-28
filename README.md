@@ -4,6 +4,8 @@
 
 **moe · v1 · November 28, 2026** · [v1 Release / 定稿附件](https://github.com/moedward-6/dyadic-prime-moments/releases/tag/v1) · [v1 source archive / 源码存档 DOI](https://doi.org/10.5281/zenodo.24628803)
 
+[All versions / 最新归档版本](https://doi.org/10.5281/zenodo.24628802)
+
 - **Proved / 已证（Thm. 4.1）** GRH + S ⇒ Δ_f(q) → 0 for every fixed f / 对每个固定 f 成立。
 - **Reduced / 归约（Thm. 5.1）** Δ_f(q) = H_{Y₂}(u_R,u_R) − H_{Y₁}(u_R,u_R) + O(L^{-1/8}).
 - **Open / 开放（Q. 7.1）** Signed cancellation in the full two-window difference / 完整双窗差的带符号抵消。[Issue #1](https://github.com/moedward-6/dyadic-prime-moments/issues/1) · [Discussions](https://github.com/moedward-6/dyadic-prime-moments/discussions)
@@ -29,7 +31,7 @@ moe. *Two-Window Second Moments for Primitive Odd Characters Modulo Powers of Tw
 
 moe.《二的幂模数上本原奇特征标的双窗口二阶矩：谱假设 S 的一个必要条件及其算术归约》. 研究预印本，v1，2026-11-28。
 
-The DOI identifies the GitHub v1 source archive. The release PDFs are the original v1 files. The main branch includes post-v1 reproducibility updates and the expanded table. / DOI 指向 GitHub v1 源码归档，Release 附件为原始 v1 PDF，主分支含后续复现改进和扩展表格。
+The DOI identifies the GitHub v1 source archive. The release PDFs are the original v1 files. The original v1 PDFs contain six numerical rows. The GitHub main branch contains post-v1 reproducibility updates and the expanded fifteen-row table. / DOI 指向 GitHub v1 源码归档，Release 附件为只有六行数据的原始 v1 PDF，主分支含后续复现改进和扩展至十五行的表格。
 
 ## Build and reproduce / 编译与复算
 

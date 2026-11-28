@@ -1,0 +1,18 @@
+{
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "title": "Two-Window Second Moments for Primitive Odd Characters Modulo Powers of Two: A Necessary Condition for Spectral Hypothesis S and Its Arithmetic Reduction",
+  "creators": [
+    {
+      "name": "moe"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "keywords": [
+    "number theory",
+    "Dirichlet characters",
+    "Goldbach conjecture",
+    "spectral hypothesis"
+  ],
+  "description": "<p>English and Chinese editions of a research preprint. Under the relevant GRH and Spectral Hypothesis S, the difference of smoothed second moments in two windows along powers of two tends to zero for every fixed real test function. The full signed arithmetic cancellation remains open without S. The manuscript and TeX are CC BY 4.0. The reproduction code is provided under MIT.</p>"
+}
