@@ -1,6 +1,16 @@
 # 二的幂模数上本原奇特征标的双窗口二阶矩<br>Two-Window Second Moments for Primitive Odd Characters Modulo Powers of Two
 
-**moe · v1 · November 28, 2026**
+[![Reproduce the preprint](https://github.com/moedward-6/dyadic-prime-moments/actions/workflows/reproduce.yml/badge.svg)](https://github.com/moedward-6/dyadic-prime-moments/actions/workflows/reproduce.yml)
+
+**moe · v1 · November 28, 2026** · [v1 Release / 定稿附件](https://github.com/moedward-6/dyadic-prime-moments/releases/tag/v1) · [v1 source archive / 源码存档 DOI](https://doi.org/10.5281/zenodo.24628803)
+
+- **Proved / 已证（Thm. 4.1）** GRH + S ⇒ Δ_f(q) → 0 for every fixed f / 对每个固定 f 成立。
+- **Reduced / 归约（Thm. 5.1）** Δ_f(q) = H_{Y₂}(u_R,u_R) − H_{Y₁}(u_R,u_R) + O(L^{-1/8}).
+- **Open / 开放（Q. 7.1）** Signed cancellation in the full two-window difference / 完整双窗差的带符号抵消。[Issue #1](https://github.com/moedward-6/dyadic-prime-moments/issues/1) · [Discussions](https://github.com/moedward-6/dyadic-prime-moments/discussions)
+
+Preprint and LaTeX / 论文及源码 **CC BY 4.0** · Python code / Python 代码 **MIT** · [LICENSE](LICENSE)
+
+OpenAI Codex assisted with derivations, editing, translation, and computational checks. / OpenAI Codex 辅助推导探索、编辑、翻译和计算核对。
 
 谱假设 S 的一个必要条件及其算术归约<br>A Necessary Condition for Spectral Hypothesis S and Its Arithmetic Reduction
 
@@ -19,12 +29,20 @@ moe. *Two-Window Second Moments for Primitive Odd Characters Modulo Powers of Tw
 
 moe.《二的幂模数上本原奇特征标的双窗口二阶矩：谱假设 S 的一个必要条件及其算术归约》. 研究预印本，v1，2026-11-28。
 
-Version permalink / 固定版本 [v1](https://github.com/moedward-6/dyadic-prime-moments/tree/v1).
+The DOI identifies the GitHub v1 source archive. The release PDFs are the original v1 files. The main branch includes post-v1 reproducibility updates and the expanded table. / DOI 指向 GitHub v1 源码归档，Release 附件为原始 v1 PDF，主分支含后续复现改进和扩展表格。
 
 ## Build and reproduce / 编译与复算
 
-Both sources can be built with Tectonic. The Chinese edition uses the Fandol fonts through ctexart. The script for Table 1 requires Python 3 and NumPy. The fourth column, counting the modulus exponent as the first, is the full difference.
+Both sources can be built with Tectonic. The Chinese edition uses the Fandol fonts through ctexart. The script for Table 1 requires Python 3 and NumPy. In the script output, column 2 is ΔA, column 3 is ΔH, and column 4 is ΔV = ΔA − ΔH. The header also identifies the model columns and the real-minus-model residual.
 
     tectonic two-windows-en.tex
     tectonic two-windows.tex
     python verify_window_parity.py 10 11 12 13 14 15
+
+## Dependencies / 依赖
+
+The spectral argument uses the [Li–Liu preprint dated November 13, 2026](https://mrc.sdu.edu.cn/info/1018/2193.htm). Lemma 5.2 and Proposition 5.4 give the Hardy-space norm and evaluation kernel. Section 7.1, Lemma 4.3 and equations (7.7)–(7.8) give contour and model evaluation. Equation (1.7), Theorem 6.1 and Appendix A give the spectral norm input at fixed c = 1. The cited manuscript is a preprint.
+
+## Resource use / 资源消耗
+
+The six-case check uses k = 10–15. For all 15 rows, run the script with no arguments. At k = 24 the larger window sieves up to about 9.29 billion. The q × 3 array alone is 384 MiB, before temporary arrays. Allow several GiB of available RAM. The full run is CPU- and memory-intensive, and wall time depends on the machine.

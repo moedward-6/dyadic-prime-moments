@@ -68,8 +68,9 @@ def measure(q, y, check=False):
         diagonal += np.dot(z,z)
         if check:
             direct[n] = z
+        residues = n % q
         for j in range(3):
-            np.add.at(rows[:, j], n % q, z*(x-1.5)**j)
+            rows[:, j] += np.bincount(residues, weights=z*(x-1.5)**j, minlength=q)
     h = q//2
     v = rows[:h] - rows[h:]
     # For 0<r<h, the representative of -r is (h-r)+h.
@@ -85,7 +86,8 @@ def measure(q, y, check=False):
                 da += 2*sign*np.dot(direct[g:], direct[:-g])
             lo, hi = max(0,g-stop), min(stop,g)
             dh += sign*np.dot(direct[lo:hi+1], direct[g-hi:g-lo+1][::-1])
-        assert abs(da-A[0,0])+abs(dh-H[0,0]) < 1e-10
+        if abs(da-A[0,0])+abs(dh-H[0,0]) >= 1e-10:
+            raise ArithmeticError("Direct and residue-class shift sums disagree.")
     return A,H,diagonal
 
 
@@ -126,11 +128,13 @@ def run(k):
     norm = normalizer @ dm @ normalizer.T
     eig = np.linalg.eigvalsh((norm+norm.T)/2)
     mods = [model(q,q*L**2,o)-model(q,q*L,o) for o in (64,128)]
-    assert max(abs(mods[0]-mods[1])) < 2e-8
+    if max(abs(mods[0]-mods[1])) >= 2e-8:
+        raise ArithmeticError("Model quadrature failed the consistency check.")
     mod_a, mod_h = mods[1] + [d2-d1,0.]
-    return (da[0,0],dh[0,0],dm[0,0],mod_a,mod_h,*eig)
+    return (da[0,0],dh[0,0],dm[0,0],mod_a,mod_h,dm[0,0]-(mod_a-mod_h),*eig)
 
 
 if __name__ == '__main__':
+    print("k delta_A delta_H delta_V model_delta_A model_delta_H real_minus_model eig_min eig_mid eig_max", flush=True)
     for k in (map(int,sys.argv[1:]) if sys.argv[1:] else range(10,25)):
         print(k, *(f'{v:+.8f}' for v in run(k)), flush=True)

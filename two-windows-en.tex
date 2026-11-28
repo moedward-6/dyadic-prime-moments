@@ -29,16 +29,19 @@
 \newcommand{\ft}[1]{\widetilde{#1}}
 \title{Two-Window Second Moments for Primitive Odd Characters Modulo Powers of Two\\[5pt]
 \large A Necessary Condition for Spectral Hypothesis S and Its Arithmetic Reduction}
-\author{\byline}
+\author{\byline\thanks{OpenAI Codex assisted with exploring derivations, editing, translation, and computational checks.}}
 \date{November 28, 2026 \quad v1 \textbullet{} English edition}
 \begin{document}
 \maketitle
+\begin{center}\small Original v1 source archive DOI \href{https://doi.org/10.5281/zenodo.24628803}{10.5281/zenodo.24628803}.\end{center}
 
 \begin{abstract}
-We compare smoothed prime second moments over primitive odd characters modulo $q=2^\nu$ at scales $q\log q$ and $q(\log q)^2$. Character orthogonality at two successive powers of two gives an exact finite shift formula. The diagonal and the singular-series model together yield the same asymptotic center in both windows. With the strip parameter fixed at $c=1$ in the operator construction of Li and Liu, the generalized Riemann hypothesis and Spectral Hypothesis~S imply that the difference of the second moments tends to zero for every fixed real test function. Unconditionally, this limit is equivalent to the vanishing of an explicit signed prime-pair residual. Replacing at least one of the two prime weights by a short Ramanujan sum permits an evaluation of the corresponding correlation. Cancellation in the term with two arithmetic residuals remains open. We include finite identities and numerical examples for reproducibility.
+We compare smoothed prime second moments over primitive odd characters modulo $q=2^\nu$ at scales $q\log q$ and $q(\log q)^2$. Character orthogonality at two successive powers of two gives an exact finite shift formula. The diagonal and the singular-series model together yield the same asymptotic center in both windows. With the strip parameter fixed at $c=1$ in the operator construction of Li and Liu, the generalized Riemann hypothesis and Spectral Hypothesis~S imply that the difference of the second moments tends to zero for every fixed real test function. Unconditionally, this limit is equivalent to the vanishing of an explicit signed correlation of two arithmetic residuals. Replacing at least one of the two prime weights by a short Ramanujan sum permits an evaluation of the corresponding correlation. Cancellation in the term with two arithmetic residuals remains open. We include finite identities and numerical examples for reproducibility.
 \end{abstract}
 
-\section{Setup and scope}
+\section{Contributions, setup and scope}
+First, we turn the norm bound supplied by S into a necessary arithmetic condition for fixed test functions. Second, we compute a common model center and reduce the remaining cancellation to a difference of correlations of two residual weights. Third, we give an odd-harmonic expansion, finite computational identities, and reproducible data.
+
 All logarithms are natural. Let $q=2^\nu$, $d=q/2$, $L=\log q$, and $Y_j=qL^j$ for $j=1,2$. Fix a real function $f\in C^\infty(\R)$ supported in $[1,2]$. Define $\Lambda_o(n)=\log p$ if $n=p^a$ for an odd prime $p$ and $a\ge1$, and set it to zero for all other integers. A character modulo $q$ is primitive if its conductor is $q$ and odd if $\chi(-1)=-1$. Write $\av_\chi$ for the uniform average over the primitive odd characters modulo $q$. Set
 \begin{equation}\label{eq:target}
  V_f(q,Y)=\frac1Y\av_\chi\left|\sum_n\Lambda_o(n)\chi(n)f(n/Y)\right|^2,\qquad
@@ -112,6 +115,14 @@ The Mellin transform $\ft F(s)=\int_0^\infty F(v)v^{s-1}\,dv$ has the expansion 
 
 \section{A conditional consequence at fixed strip parameter}\label{sec:spectral}
 Write $\mathrm{GRH}(m)$ for the assertion that every nontrivial zero of every primitive Dirichlet $L$-function of conductor dividing $m$ lies on $\Re s=1/2$. Under this assumption, Li and Liu \cite{LL} construct a compact self-adjoint operator $T_{m,c}$ on a Hardy space of holomorphic functions on a strip with square-integrable boundary values. Their residual kernel $E_m=P_m-D_m-K_m$ subtracts the arithmetic diagonal and a beta-function density kernel from a correlation of the logarithmic derivatives for odd characters. Throughout this section $c=1$, and we write $T_m=T_{m,1}$.
+
+The proof uses the following inputs at the two moduli.
+\begin{description}
+\item[(H1)] The Hardy-space realization at $c=1$ exists under $\mathrm{GRH}(m)$, with the Fourier--Laplace norm and residual matrix elements of \cite[Lemma~5.2 and Proposition~5.4]{LL}.
+\item[(H2)] The logarithmic-derivative contours can be shifted as in \cite[Section~7.1]{LL}, and the beta model uses the continuation and integral identities of \cite[Lemma~4.3 and (7.7)--(7.8)]{LL}.
+\item[(H3)] Under S as specified below, the norm bound from \cite[Theorem~6.1]{LL} holds for that realization.
+\end{description}
+The matrix-element identity uses (H1)--(H2). The limit under S uses (H3) as well. The argument applies whenever these inputs hold with the stated normalizations.
 
 \paragraph{Spectral Hypothesis S \cite[(1.7)]{LL}.}
 Fix a positive function $h(m)\to\infty$ in advance such that
@@ -283,15 +294,30 @@ Under the same assumptions, Theorem~\ref{thm:model} makes this question equivale
 
 For $1<x<2$, take $f(x)=\exp(4-1/((x-1)(2-x)))$, and set $f=0$ elsewhere. Table~\ref{tab:num} uses a residue-class computation equivalent to \eqref{eq:orbit} and includes all odd prime powers. At $\nu=10$ the script also checks the shift sum in \eqref{eq:finite}. The small moduli serve as checks of the finite identities. The strip condition in Theorem~\ref{thm:necessary} for both moduli holds from $\nu=16$ onward.
 
+The final column subtracts the change in the finite diagonal plus the singular-series model from $\Delta_f(q)$. Under the relevant GRH and S it must tend to zero. These finite samples change sign and show no clear convergence trend.
+
 \begin{table}[htbp]
 \centering
-\caption{Full second-moment differences for a fixed test function, rounded to six decimal places.}\label{tab:num}
-\begin{tabular}{c r@{\qquad}c r@{\qquad}c r}
+\caption{Two-window second-moment differences and model residuals for a fixed test function.}\label{tab:num}
+\begin{tabular}{crr}
 \toprule
-$\nu$ & $\Delta_f$ & $\nu$ & $\Delta_f$ & $\nu$ & $\Delta_f$\\
+$\nu$ & $\Delta_f$ (arithmetic) & Arithmetic minus model \\
 \midrule
-10 & $+0.119631$ & 12 & $-0.285240$ & 14 & $-0.153181$\\
-11 & $-0.233126$ & 13 & $+0.005626$ & 15 & $-0.140298$\\
+10 & $+0.119631$ & $-0.108533$ \\
+11 & $-0.233126$ & $-0.130358$ \\
+12 & $-0.285240$ & $-0.164754$ \\
+13 & $+0.005626$ & $+0.010473$ \\
+14 & $-0.153181$ & $-0.193682$ \\
+15 & $-0.140298$ & $-0.149874$ \\
+16 & $+0.029610$ & $-0.006967$ \\
+17 & $-0.027132$ & $-0.000799$ \\
+18 & $-0.041947$ & $+0.034517$ \\
+19 & $-0.038342$ & $-0.016026$ \\
+20 & $+0.080684$ & $-0.008069$ \\
+21 & $+0.113934$ & $+0.021850$ \\
+22 & $+0.038998$ & $+0.004178$ \\
+23 & $-0.109405$ & $-0.005362$ \\
+24 & $-0.220393$ & $-0.004970$ \\
 \bottomrule
 \end{tabular}
 \end{table}

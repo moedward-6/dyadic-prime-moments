@@ -1,0 +1,17 @@
+name: Reproduce the preprint
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install TeX and NumPy
+        run: conda create -y -n preprint -c conda-forge --override-channels python=3.12 numpy tectonic
+      - name: Compile both editions
+        run: |
+          conda run -n preprint tectonic two-windows.tex
+          conda run -n preprint tectonic two-windows-en.tex
+      - name: Compare both tables and reproduce six rows
+        run: conda run -n preprint python -O check_table.py

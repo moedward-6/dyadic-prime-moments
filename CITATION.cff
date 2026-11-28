@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "Please cite the v1 preprint using the reference below."
+title: "Two-Window Second Moments for Primitive Odd Characters Modulo Powers of Two"
+authors:
+  - family-names: moe
+version: v1
+date-released: 2026-11-28
+repository-code: "https://github.com/moedward-6/dyadic-prime-moments"
+url: "https://github.com/moedward-6/dyadic-prime-moments/releases/tag/v1"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24628803"
+    description: "Zenodo archive of the GitHub v1 source snapshot"
+preferred-citation:
+  type: unpublished
+  title: "Two-Window Second Moments for Primitive Odd Characters Modulo Powers of Two: A Necessary Condition for Spectral Hypothesis S and Its Arithmetic Reduction"
+  authors:
+    - family-names: moe
+  year: 2026
+  url: "https://github.com/moedward-6/dyadic-prime-moments/releases/tag/v1"
+  notes: "Research preprint, v1. Chinese edition title: 二的幂模数上本原奇特征标的双窗口二阶矩：谱假设 S 的一个必要条件及其算术归约."
