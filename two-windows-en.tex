@@ -1,0 +1,313 @@
+% !TeX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+
+% Author byline and PDF metadata use the same name.
+\newcommand{\byline}{moe}
+\hypersetup{
+  pdftitle={Two-Window Second Moments for Primitive Odd Characters Modulo Powers of Two},
+  pdfauthor={\byline},
+  pdflang={en}
+}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Open Question}
+\numberwithin{equation}{section}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Sg}{\mathfrak S}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\av}{\mathbb E^{*}}
+\newcommand{\M}{\mathcal M}
+\newcommand{\E}{\mathcal E}
+\newcommand{\A}{\mathcal A}
+\newcommand{\ol}{\overline}
+\newcommand{\ft}[1]{\widetilde{#1}}
+\title{Two-Window Second Moments for Primitive Odd Characters Modulo Powers of Two\\[5pt]
+\large A Necessary Condition for Spectral Hypothesis S and Its Arithmetic Reduction}
+\author{\byline}
+\date{November 28, 2026 \quad v1 \textbullet{} English edition}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We compare smoothed prime second moments over primitive odd characters modulo $q=2^\nu$ at scales $q\log q$ and $q(\log q)^2$. Character orthogonality at two successive powers of two gives an exact finite shift formula. The diagonal and the singular-series model together yield the same asymptotic center in both windows. With the strip parameter fixed at $c=1$ in the operator construction of Li and Liu, the generalized Riemann hypothesis and Spectral Hypothesis~S imply that the difference of the second moments tends to zero for every fixed real test function. Unconditionally, this limit is equivalent to the vanishing of an explicit signed prime-pair residual. Replacing at least one of the two prime weights by a short Ramanujan sum permits an evaluation of the corresponding correlation. Cancellation in the term with two arithmetic residuals remains open. We include finite identities and numerical examples for reproducibility.
+\end{abstract}
+
+\section{Setup and scope}
+All logarithms are natural. Let $q=2^\nu$, $d=q/2$, $L=\log q$, and $Y_j=qL^j$ for $j=1,2$. Fix a real function $f\in C^\infty(\R)$ supported in $[1,2]$. Define $\Lambda_o(n)=\log p$ if $n=p^a$ for an odd prime $p$ and $a\ge1$, and set it to zero for all other integers. A character modulo $q$ is primitive if its conductor is $q$ and odd if $\chi(-1)=-1$. Write $\av_\chi$ for the uniform average over the primitive odd characters modulo $q$. Set
+\begin{equation}\label{eq:target}
+ V_f(q,Y)=\frac1Y\av_\chi\left|\sum_n\Lambda_o(n)\chi(n)f(n/Y)\right|^2,\qquad
+ \Delta_f(q)=V_f(q,Y_2)-V_f(q,Y_1).
+\end{equation}
+The test function stays fixed as $\nu\to\infty$. Each window moment may grow, and the target for their difference is the absolute error $o(1)$. The conditional result of Li and Liu concerns binary Goldbach representations of all sufficiently large even integers. The necessary condition studied here tests a specific family of matrix elements along powers of two.
+
+\section{The finite projection onto primitive odd characters}\label{sec:exact}
+Set $z_n=\Lambda_o(n)f(n/Y)$ and $D_f(Y)=Y^{-1}\sum_n z_n^2$. For $m=q,d$ and odd integers $u,v$, put
+\[
+ O_m(u,v)=\ind_{m\mid u-v}-\ind_{m\mid u+v},\qquad
+ \A_q(u,v)=2O_q(u,v)-O_d(u,v).
+\]
+\begin{lemma}\label{lem:exact}
+For $\nu\ge3$, we have $\av_\chi\chi(u)\ol{\chi(v)}=\A_q(u,v)$. With $T=Y/d$, define
+\begin{align}
+ A_t(Y)&=\frac1Y\sum_n z_n[2z_{n+td}-z_{td-n}].\nonumber\\
+ V_f(q,Y)&=D_f(Y)+\sum_{1\le t\le4T}(-1)^t A_t(Y).\label{eq:finite}
+\end{align}
+\end{lemma}
+\begin{proof}
+Weighting the character sum by $(1-\chi(-1))/2$ and dividing by the number $\phi(m)/2$ of odd characters gives $O_m$. The imprimitive odd characters modulo $q$ are precisely the lifts of the odd characters modulo $d$. There are $\phi(d)/2=q/8$ such lifts, which is also the number of primitive odd characters modulo $q$. A lift agrees with the original character on odd integers, so the two normalized averages combine to give $\A_q$. On the lines $u-v=\pm td$ and $u+v=td$, the divisibility coefficient is $2\ind_{2\mid t}-1=(-1)^t$. The difference lines contribute equally and the sum line carries a minus sign. On the diagonal $u=v$, only the zero difference contributes because $d\nmid 2u$ for odd $u$. Both endpoints lie in $[Y,2Y]$, hence $td\le4Y$.
+\end{proof}
+
+\paragraph{Two formulas for direct computation.}
+Put $b_r=Y^{-1/2}\sum_{n\equiv r\bmod q}z_n$. On each orbit of four odd residue classes $r,-r,r+d,d-r$, the kernel is the outer product of the sign vector $(1,-1,-1,1)$ with itself. Thus
+\begin{equation}\label{eq:orbit}
+ V_f(q,Y)=\sum_{\substack{1\le r<q/4\\r\ {\rm odd}}}
+ (b_r-b_{q-r}-b_{r+d}+b_{d-r})^2.
+\end{equation}
+Write $e(x)=\exp(2\pi i x)$ and $P(a)=\sum_n z_n e(an/q)$. The identity $2\sin u\sin v=\cos(u-v)-\cos(u+v)$ and the geometric sum over odd $a$ give
+\[
+ V_f(q,Y)=\frac4{qY}\sum_{\substack{0\le a<q\\ a\ {\rm odd}}}(\Im P(a))^2.
+\]
+Both formulas include the reflection pairs.
+
+\section{The common model center and an unconditional reduction}\label{sec:model}
+For positive even $g$, put $C_2=\prod_{p>2}(1-(p-1)^{-2})$ and
+$\Sg(g)=2C_2\prod_{p\mid g,\,p>2}(p-1)/(p-2)$, with products over primes. Define
+\begin{align*}
+ F(v)&=2\int f(x)f(x+v)\,dx-\int f(x)f(v-x)\,dx \quad(v\ge0),\\
+ \M_f(q,Y)&=\sum_{t\ge1}(-1)^t\Sg(td)F(t/T),\\
+ \E_f(q,Y)&=\sum_{1\le t\le4T}(-1)^t[A_t(Y)-\Sg(td)F(t/T)] .
+\end{align*}
+The integrals in $F$ are over $\R$. We have $F(0)=2I_f$ with $I_f=\int f^2$. Set $J_f=\int_1^2 f(x)^2\log x\,dx$ and
+$b_F=\int_0^\infty[F(v)-F(0)\ind_{v<1}]\,dv/v$.
+
+\begin{theorem}\label{thm:model}
+Let $B_f=-b_F/2-(\gamma+\log\pi)I_f$, where $\gamma$ is Euler's constant. In each window,
+\[
+ D_f(Y)+\M_f(q,Y)=I_f\log(q/2)+J_f+B_f+O_f(L^{-1/8}).
+\]
+Consequently, $\Delta_f(q)=\E_f(q,Y_2)-\E_f(q,Y_1)+O_f(L^{-1/8})$.
+\end{theorem}
+\begin{proof}
+Apply the prime number theorem with its classical error term to $\sum_{p\le x}\log p$, and use partial summation with $\log x\,f(x/Y)^2$. This gives $D_f(Y)=I_f\log Y+J_f+O_{f,A}(L^{-A})$ for every fixed $A>0$. The $O(\sqrt Y\log Y)$ higher prime powers contribute at most $O_f(Y^{-1/2}\log^3Y)$ after normalization.
+
+Since $d$ is a power of two, $\Sg(td)$ depends only on the odd prime factors of $t$. In $\Re s>1$, the signed Dirichlet series factors as
+\begin{align*}
+ \mathcal D(s)&=\sum_{t\ge1}(-1)^t\Sg(td)t^{-s}
+ =(2^{1-s}-1)\zeta(s)\zeta(1+s)H(s),\\
+ H(s)&=2C_2(1-2^{-1-s})
+ \prod_{p>2}\left(1+\frac{2p^{-s}-p^{-2s}}{p(p-2)}\right).
+\end{align*}
+Indeed, $\Sg(td)/(2C_2)=\sum_{b\mid t,\,b\ {\rm odd}}\mu^2(b)\prod_{p\mid b}(p-2)^{-1}$, where $\mu$ is the M\"obius function. The parity of $t$ is the parity of $t/b$ for odd $b$, giving the first line. The product converges absolutely in $\Re s\ge-1/8$. Its factors give $H(0)=1$ and $H'(0)=\log 2$. Using $\zeta(0)=-1/2$ and $\zeta'(0)=-\log(2\pi)/2$ yields
+$\mathcal D(s)=-1/(2s)-(\gamma+\log\pi)/2+O(s)$.
+The alternating factor cancels the pole at $s=1$.
+
+The Mellin transform $\ft F(s)=\int_0^\infty F(v)v^{s-1}\,dv$ has the expansion $\ft F(s)=2I_f/s+b_F+O(s)$ near $s=0$. Mellin inversion expresses $\M_f$ as the vertical integral of $T^s\mathcal D(s)\ft F(s)$ with the factor $(2\pi i)^{-1}$. Shift to $\Re s=-1/8$. Integration by parts using $F'$ gives rapid vertical decay, which absorbs the polynomial growth of the zeta factors. The residue at zero is $-I_f\log T+B_f$, and the new line contributes $O_f(T^{-1/8})$. Combining this evaluation with \eqref{eq:finite} proves the theorem.
+\end{proof}
+
+\section{A conditional consequence at fixed strip parameter}\label{sec:spectral}
+Write $\mathrm{GRH}(m)$ for the assertion that every nontrivial zero of every primitive Dirichlet $L$-function of conductor dividing $m$ lies on $\Re s=1/2$. Under this assumption, Li and Liu \cite{LL} construct a compact self-adjoint operator $T_{m,c}$ on a Hardy space of holomorphic functions on a strip with square-integrable boundary values. Their residual kernel $E_m=P_m-D_m-K_m$ subtracts the arithmetic diagonal and a beta-function density kernel from a correlation of the logarithmic derivatives for odd characters. Throughout this section $c=1$, and we write $T_m=T_{m,1}$.
+
+\paragraph{Spectral Hypothesis S \cite[(1.7)]{LL}.}
+Fix a positive function $h(m)\to\infty$ in advance such that
+$\eta_m=h(m)^2(\log m)^3/(m\Sg(m))$ is eventually at most $1/4$. For all sufficiently large even $m$ satisfying $\mathrm{GRH}(m)$, the hypothesis requires the spectral function $X_m$ to be zero-free in $\Re z>1-\eta_m$. Theorem~6.1 of \cite{LL} then gives
+$\|T_m\|\le\Sg(m)/(2h(m)\sqrt{1-\eta_m})$.
+Only this norm bound is needed below.
+
+\begin{theorem}[Necessary condition]\label{thm:necessary}
+Let $\nu\ge16$ and assume $\mathrm{GRH}(q)$. For $Y=Y_1,Y_2$, there exist vectors $v_{m,Y}$ for $m=q,d$ with $\|v_{m,Y}\|^2\ll_f1$ such that
+\begin{equation}\label{eq:op}
+ \E_f(q,Y)=2\langle T_qv_{q,Y},v_{q,Y}\rangle-
+              \langle T_dv_{d,Y},v_{d,Y}\rangle .
+\end{equation}
+If the stated GRH holds along the dyadic sequence and Hypothesis~S holds, then
+$|\Delta_f(q)|\ll_f h(q)^{-1}+h(d)^{-1}+L^{-1/8}=o(1)$.
+\end{theorem}
+\begin{proof}
+Put $\alpha_m=1/\log m$, $\beta=1/8$, $\sigma=1/9$, $\Phi(u)=\sqrt u\,f(u)$, and $W=\Phi-u\Phi'$. Take the inner product linear in the first variable and write $k_z$ for the vector representing evaluation at $z$. Set $\Psi(s)=(1+s)Y^s\ft\Phi(s)$ and
+$v=v_{m,Y}=(2\pi)^{-1}\int_\R\ol{\Psi(\sigma+it)}k_{\sigma+it}\,dt$.
+Both moduli exceed $e^{10}$, so the integration line lies in each strip. The evaluation bound and Mellin decay give convergence in the Hardy norm. In the Fourier--Laplace representation of \cite[Lemma~5.2]{LL}, the boundary norm has density weight $e^{2\alpha_m\tau}+e^{2\beta\tau}$. Using the dual norm with $\ft W=(1+s)\ft\Phi$ and $\tau=-\log(Yu)$ gives
+\[
+ \|v\|^2=\frac1{2\pi}\int_0^\infty
+ \frac{(Yu)^{2\alpha_m}|W(u)|^2}{1+(Yu)^{-2(\beta-\alpha_m)}}\,\frac{du}{u}.
+\]
+This is uniformly bounded at both scales because $\log(2Y)/\log m$ is bounded. Proposition~5.4 of \cite{LL} gives the matrix element between evaluation vectors as $E_m(s,\bar z)/[(1+s)(1+\bar z)]$. Substituting $v$ and reversing the second imaginary integration variable therefore gives
+\[
+ \langle T_m v,v\rangle=(2\pi i)^{-2}\iint_{(\sigma),(\sigma)}
+ Y^{s+z}\ft\Phi(s)\ft\Phi(z)E_m(s,z)\,ds\,dz .
+\]
+For $P_m$, expand first in $\Re s,\Re z>1/2$, then shift as in \cite[Section~7.1]{LL}. For fixed $m,Y$, GRH excludes poles of the logarithmic derivatives in the region of the shift. Since $n^{-1/2}\Phi(n/Y)=Y^{-1/2}f(n/Y)$, this term is the normalized second moment over all odd characters modulo $m$. Termwise inversion of the absolutely convergent diagonal series $D_m$ gives $D_f(Y)$.
+
+For $K_m$, use \cite[(7.7)--(7.8)]{LL}. Write $C(v)=\int f(x)f(x+v)\,dx$ and $J(v)=\int f(x)f(v-x)\,dx$. Mellin-invert $f(x)=x^{-1/2}\Phi(x)$ and use $y=x+v$ in $C$ and $v=x+y$ in $J$. The resulting beta integrals give the Mellin convolutions for the two difference terms and the sum term. With $w=s+z$, the combined integral is
+\[
+ (2\pi i)^{-1}\int_{(2\sigma)}(Y/m)^w Z_m(w)\ft F(w)\,dw,\qquad
+ Z_m(w)=\sum_{\ell\ge1}\Sg(\ell m)\ell^{-w}\quad(\Re w>1),
+\]
+where $Z_m$ is continued to the integration line. The identity
+$2\int_0^\infty C(v)\,dv=\int_0^\infty J(v)\,dv=(\int f)^2$
+gives $\ft F(1)=0$. This cancels the only possible pole when shifting back to the region of absolute convergence, by \cite[Lemma~4.3]{LL}. Inverting yields $\sum_{\ell\ge1}\Sg(\ell m)F(\ell m/Y)$ and includes every shift in the new support.
+
+Combining the two moduli with coefficients $2,-1$ gives \eqref{eq:op} by Lemma~\ref{lem:exact}. Bound each matrix element by the operator norm times the squared vector norm, use $\Sg(q)=\Sg(d)=2C_2$, and take the difference of the two windows by Theorem~\ref{thm:model}.
+\end{proof}
+
+Under the stated GRH, an $\epsilon>0$ and a single fixed $f$ with $|\Delta_f(2^\nu)|\ge\epsilon$ for infinitely many $\nu$ would rule out S. Establishing S would require norm control for other moduli and for general unit vectors in the Hardy space. The parameter $c$ discussed in \cite[Appendix~A]{LL} is fixed here while $\nu\to\infty$.
+
+
+\section{Correlations with a sieve weight and the remaining residual}\label{sec:sieve}
+A weight built from finitely many congruence conditions helps isolate the part requiring information on two primes. Let $R=\lfloor q^{1/3}\rfloor$ and let
+$c_r(n)=\sum_{a\bmod r,\,(a,r)=1}e(an/r)$ be the Ramanujan sum. Define
+\[
+ \lambda_R(n)=2\ind_{2\nmid n}\sum_{\substack{r\le R\\2\nmid r}}
+       \frac{\mu(r)c_r(n)}{\phi(r)},\qquad u_R(n)=\Lambda_o(n)-\lambda_R(n)
+ \quad(n\ge1).
+\]
+Define $A_t(b,c;Y)$ by replacing each $z_nz_m$ in $A_t(Y)$ with
+\[
+ b(n)c(m)f(n/Y)f(m/Y),
+\]
+with the weight set to zero at nonpositive endpoints. Put $H_Y(b,c)=\sum_{1\le t\le4T}(-1)^t A_t(b,c;Y)$.
+
+\begin{theorem}\label{thm:sieve}
+For $(b,c)=(\Lambda_o,\lambda_R),(\lambda_R,\Lambda_o),(\lambda_R,\lambda_R)$ and any fixed $A>0$, both windows satisfy
+\[
+ H_Y(b,c)=\M_f(q,Y)+O_{f,A}(L^{-A}).
+\]
+Consequently, unconditionally,
+$\Delta_f(q)=H_{Y_2}(u_R,u_R)-H_{Y_1}(u_R,u_R)+O_f(L^{-1/8})$.
+\end{theorem}
+\begin{proof}
+Each line of pairs has the form $m=\pm n+g$ with $|g|=td>0$. Interchanging the endpoints changes at most the direction or the sign of the shift. Along such a line the smooth weight $f(n/Y)f(m/Y)$ has supremum and total variation $O_f(1)$. The identity $c_r(n)=\sum_{a\mid(r,n)}a\mu(r/a)$ gives
+\[
+ \lambda_R(n)=2\ind_{2\nmid n}\sum_{a\mid n}\alpha_a,\qquad
+ \alpha_a=\frac{\mu(a)a}{\phi(a)}
+ \sum_{\substack{s\le R/a\\(s,2a)=1}}\frac{\mu^2(s)}{\phi(s)}
+ \quad(a\le R,\ a\ {\rm odd}),
+\]
+with all other coefficients zero. The estimates $\sum_{s\le x}1/\phi(s)\ll\log(2x)$ and $a/\phi(a)\ll\log(2a)$ give $\max|\alpha_a|\ll\log^2(2R)$. The first estimate also follows by summing the identity $s/\phi(s)=\sum_{j\mid s}\mu^2(j)/\phi(j)$.
+
+With sieve weights at both endpoints, the Chinese remainder theorem combines the two divisor conditions and oddness. Each compatible pair of divisors $a,b$ yields one residue class modulo $2\operatorname{lcm}(a,b)$. Replacing its smooth sum by the corresponding integral has error $O_f(1)$, so the total normalized error is $O_f(R^2\log^4(2R)/Y)$. The main term is the product mean of the two weights over a full period times the test integral. In the exponential expansion only matching reduced denominators with cancelling frequencies survive. Oddness contributes $1/2$ and the two weights contribute a factor of $4$, leaving the density
+\[
+ \Sg_R(g)=2\sum_{\substack{r\le R\\2\nmid r}}\mu^2(r)c_r(g)/\phi(r)^2.
+\]
+
+With $\Lambda_o$ at one endpoint, expand the sieve weight at the other. Each odd divisor $a$ specifies a residue class modulo $a$. For reduced classes, use the maximal form of the Bombieri--Vinogradov theorem \cite{V} with $X=2Y$. We have $R\le\sqrt X/(\log X)^B$ eventually for every fixed $B$. After partial summation and multiplication by $\max|\alpha_a|$, the normalized error is $O_{f,A}(L^{-A})$ by choosing the logarithmic saving accordingly. Omitting powers of two costs $O(\log X)$ in unnormalized weight per class. In a nonreduced class, the von Mangoldt weight comes from powers of primes dividing $a$, whose total is $O(\log^2 X)$ per class. Together these errors, including the coefficients, are $O_f(R\log^4 X/Y)$. To compute the main term, return to the Ramanujan expansion. The mean of $c_r(\pm n+g)$ over reduced residue classes modulo odd $r$ is $\mu(r)c_r(g)/\phi(r)$, which gives the same $\Sg_R(g)$.
+
+The infinite series corresponding to $\Sg_R(g)$ equals $\Sg(|g|)$ by its Euler product. The factor at an odd prime $p\mid g$ is $1+1/(p-1)$ and otherwise it is $1-1/(p-1)^2$. For odd $r$, $(r,g)=(r,t)\le t$. By $|c_r(g)|\le(r,g)$ and $\phi(r)\gg_\epsilon r^{1-\epsilon}$, the tail is $O_\epsilon(tR^{-1+2\epsilon})$ for fixed small $\epsilon>0$. Each window has $O(L^2)$ lines, and the power savings absorb the logarithmic factors. The two oriented difference lines and the reflection line combine to give $F(t/T)$. Bilinearity gives $H_Y(u_R,u_R)$ upon subtracting the mixed terms and adding the sieve--sieve term. Subtract the windows using Lemma~\ref{lem:exact} and Theorem~\ref{thm:model}.
+\end{proof}
+
+\section{Odd harmonics of the original window difference}\label{sec:harm}
+The leading term of the continuous model is supported at two radial frequencies. Each corresponding arithmetic coefficient is a finite sum. Put $H=\log L$, $a=2$, and use the coordinates
+$r=\log(n/m)$ and $s=\log(\sqrt{nm}/q)/H$.
+Choose a smooth even function $\kappa$ supported in $[-1,1]$ that equals $1$ on $[-\log2,\log2]$. Choose a smooth even $\lambda$ supported in $[-2/3,2/3]$ with $\sum_{j\in\Z}\lambda(x+j)=1$. For example, divide a positive smooth bump on the interior of this interval by the sum of its integer translates. Set
+\[
+ \eta_0(x)=\lambda(x)\cos(\pi x),\qquad \eta(s)=\eta_0(s-1)+\eta_0(s-2).
+\]
+For integers $k,\ell$, define coefficients independent of $f$ by
+\[
+ S_q(k,\ell)=\sum_{\substack{n,m\ge1\ {\rm odd}\\ n\ne m}}
+ \frac{\Lambda_o(n)\Lambda_o(m)}{\sqrt{nm}}\,\A_q(n,m)
+ \kappa(r)\eta(s)e^{i\pi(kr/a+\ell s)} .
+\]
+Put $G(z)=e^{z/2}f(e^z)$. For sufficiently large $q$, define
+\[
+ c_{k,H}(\xi)=\frac1{2a}\int_{-a}^a\int_\R
+ \frac{G(z+r/2)G(z-r/2)}{\cos(\pi z/H)}
+ e^{-i\pi kr/a-i\xi z}\,dz\,dr .
+\]
+The quotient is evaluated on the numerator's support, where $0\le z\le\log2$, and extended by zero elsewhere.
+
+\begin{theorem}\label{thm:harm}
+For every fixed $A>0$, unconditionally,
+\begin{equation}\label{eq:harm}
+ \Delta_f(q)=\frac1H\sum_{k\in\Z}\sum_{\ell\ {\rm odd}}
+ c_{k,H}(\pi\ell/H)
+ \left[S_q(k,\ell)+\frac{H^2}{2}\ind_{|\ell|=1}\right]+O_{f,A}(L^{-A}).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Write $B(r,z)$ for the quotient in the definition of $c_{k,H}$. At fixed $r$, sum $B(r,H(s-j))$ over integer $j$ with coefficients $(-1)^j$ to get a function of period $2$ in $s$. Multiplication by $\eta(s)$ retains only the terms at $j=1,2$. Indeed, each term is supported within $\log2/H<1/3$ of its center, and $\lambda=1$ within that distance. Multiplication by $\eta$ restores the cosine factor and the two signs, negative at the first window and positive at the second. The factor $\kappa(r)$ is $1$ on the support of the original window weights.
+
+Use period $2a$ in $r$ and period $2$ in $s$ in the Fourier expansion. The two centers contribute the factor $(1-(-1)^\ell)/(2H)$. For $z=H(s-j)$ we have
+\[
+ (nm)^{-1/2}G(z+r/2)G(z-r/2)=Y_j^{-1}f(n/Y_j)f(m/Y_j).
+\]
+This gives the off-diagonal part of \eqref{eq:harm}. By integration by parts,
+$|c_{k,H}(\xi)|\ll_{f,M}(1+|k|+|\xi|)^{-M}$, so for fixed $q$ the series can be summed termwise. The diagonal difference is $HI_f+O_{f,A}(L^{-A})$. Fourier inversion in $k$ at $r=0$ gives
+$\sum_k(c_{k,H}(\pi/H)+c_{k,H}(-\pi/H))=2I_f$,
+since adding the two exponentials cancels the cosine denominator and $\int_\R G(z)^2\,dz=I_f$. Adding the diagonal proves \eqref{eq:harm}.
+\end{proof}
+
+\paragraph{The first harmonics of the continuous model.}
+On each line $n-m=\pm td$ or $n+m=td$, replace the discrete product of the two von Mangoldt weights by the density $\Sg(td)$. Integrate over positive real endpoints in $dn$, with $m$ determined by the line. Retain the sign from $\A_q$, the factor $(nm)^{-1/2}\kappa(r)\eta(s)$, and the exponential. Denote the result after summing the lines by $M_q(k,\ell)$.
+
+\begin{lemma}\label{lem:harmmodel}
+For odd $\ell$ and some absolute constant $C$,
+\[
+ M_q(k,\ell)=-\frac{H^2}{2}\ind_{|\ell|=1}
+       +O_{\kappa,\lambda}\big(HL^{-1/24}(1+|k|+|\ell|/H)^C\big).
+\]
+\end{lemma}
+\begin{proof}
+Put $P=\sqrt{nm}$, so $dn\,dm/P=dP\,dr$. The difference and sum lengths are $P u(r)$ and $P v(r)$, where $u(r)=2|\sinh(r/2)|$ and $v(r)=2\cosh(r/2)$. Integration in $dn$ along a line agrees with imposing the length constraint in $dn\,dm$, since the derivative of the length with respect to $m$ has absolute value $1$ on each line. Substitute $P=td/u$ or $td/v$ with the Jacobian factor $1/u$ or $1/v$. Mellin inversion in $P/q$ yields a vertical integral on $\Re w>1$ whose integrand is $2^w\mathcal D(w)B_k(w)J_\ell(w)$, where
+\begin{align*}
+ B_k(w)&=\int\kappa(r)e^{i\pi kr/a}
+             \big[u(r)^{w-1}-v(r)^{w-1}\big]\,dr,\\
+ J_\ell(w)&=H\int\eta(s)e^{i\pi\ell s+Hws}\,ds .
+\end{align*}
+Subtract $\ind_{|r|<1/2}|r|^{w-1}$ near $r=0$. Since $u(r)=|r|(1+O(r^2))$, this shows that $B_k(w)$ is $2/w$ plus a holomorphic function in $\Re w>-1/2$, with a polynomial bound in $|k|+|\Im w|$ on $\Re w=-1/8$. By Section~\ref{sec:model}, the coefficient of $w^{-2}$ in $2^w\mathcal D(w)B_k(w)$ is $-1$. For odd $\ell$, the translates in $\eta$ give $J_\ell(0)=0$. Thus the residue is
+\[
+ -J'_\ell(0)=-H^2\int\lambda(x)\cos(\pi x)e^{i\pi\ell x}\,dx
+            =-\tfrac12H^2\ind_{|\ell|=1}.
+\]
+The last equality follows by taking Fourier coefficients of the identity $\sum_{j\in\Z}\lambda(x+j)=1$. On the new line $\Re w=-1/8$, the support of $\eta$ lies in $s\ge1/3$. Integrating by parts in the oscillation at frequency $H\Im w+\pi\ell$ gives
+$|J_\ell(w)|\ll_N HL^{-1/24}(1+|\Im w+\pi\ell/H|)^{-N}$.
+For small $|\Im w+\pi\ell/H|$, the same bound follows directly from the integral. This controls the shifted contour.
+\end{proof}
+
+The leading term in Lemma~\ref{lem:harmmodel} evaluates the continuous density. Equation \eqref{eq:harm} permits cancellation across distinct arithmetic coefficients. Estimating the coefficients individually to sufficient accuracy would also require control of the frequency tail.
+
+\section{Open question and numerical checks}
+\begin{question}\label{open}
+For every fixed $f$ as above, does
+\[
+ \lim_{\nu\to\infty}\big[\E_f(2^\nu,Y_2)-\E_f(2^\nu,Y_1)\big]=0
+\]
+hold? In particular, can it be proved assuming only GRH for the Dirichlet $L$-functions of conductors dividing the powers of two in this sequence?
+\end{question}
+Under the same assumptions, Theorem~\ref{thm:model} makes this question equivalent to $\Delta_f(q)\to0$. By Theorem~\ref{thm:sieve}, the remaining term is the signed difference of the two off-diagonal correlations with $u_R$ at both endpoints. One may remove higher prime powers from the original arithmetic off-diagonal sum at a cost of $o(1)$. Each higher prime-power endpoint has $O(1+Y/q)$ possible partners with nonzero kernel, giving normalized error $O_f((1+Y/q)Y^{-1/2}\log^3Y)$. The same limit question can therefore be posed using ordinary prime pairs.
+
+For $1<x<2$, take $f(x)=\exp(4-1/((x-1)(2-x)))$, and set $f=0$ elsewhere. Table~\ref{tab:num} uses a residue-class computation equivalent to \eqref{eq:orbit} and includes all odd prime powers. At $\nu=10$ the script also checks the shift sum in \eqref{eq:finite}. The small moduli serve as checks of the finite identities. The strip condition in Theorem~\ref{thm:necessary} for both moduli holds from $\nu=16$ onward.
+
+\begin{table}[htbp]
+\centering
+\caption{Full second-moment differences for a fixed test function, rounded to six decimal places.}\label{tab:num}
+\begin{tabular}{c r@{\qquad}c r@{\qquad}c r}
+\toprule
+$\nu$ & $\Delta_f$ & $\nu$ & $\Delta_f$ & $\nu$ & $\Delta_f$\\
+\midrule
+10 & $+0.119631$ & 12 & $-0.285240$ & 14 & $-0.153181$\\
+11 & $-0.233126$ & 13 & $+0.005626$ & 15 & $-0.140298$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Version and AI disclosure.}
+This is the English edition of the v1 research preprint. It has yet to undergo independent peer review. OpenAI Codex assisted with exploring derivations, organizing proofs, translating and preparing the typeset manuscript, and checking the computations. The spectral construction is taken from Li and Liu. The full signed cancellation and Spectral Hypothesis~S remain open.
+
+\begin{thebibliography}{9}
+\bibitem{LL} Jiamin Li and Jianya Liu.
+\emph{A Conditional Proof of the Goldbach Conjecture}.
+Preprint released by Shandong University, November 13, 2026. See Sections 4--7 and Appendix A.
+\url{https://mrc.sdu.edu.cn/info/1018/2193.htm}
+
+\bibitem{V} R. C. Vaughan.
+\emph{The Bombieri--Vinogradov Theorem}.
+See Section 1 for the maximal form.
+\url{https://personal.science.psu.edu/rcv4/Bombieri.pdf}
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,259 @@
+% !TeX program = xelatex
+\documentclass[UTF8,fontset=fandol,11pt,a4paper]{ctexart}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={二的幂模数上本原奇特征标的双窗口二阶矩：谱假设 S 的一个必要条件及其算术归约},pdfauthor={moe}}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{开放问题}
+\renewcommand{\proofname}{证明}
+\numberwithin{equation}{section}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Sg}{\mathfrak S}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\av}{\mathbb E^{*}}
+\newcommand{\M}{\mathcal M}
+\newcommand{\E}{\mathcal E}
+\newcommand{\A}{\mathcal A}
+\newcommand{\ol}{\overline}
+\newcommand{\ft}[1]{\widetilde{#1}}
+\title{二的幂模数上本原奇特征标的双窗口二阶矩\\[3pt]
+\large 谱假设 S 的一个必要条件及其算术归约}
+\author{moe}
+\date{2026 年 11 月 28 日 \quad v1}
+\begin{document}
+\maketitle
+\begin{abstract}
+比较模 $q=2^\nu$ 的本原奇特征标在 $q\log q$ 与 $q(\log q)^2$ 两个尺度上的光滑素数二阶矩。我们用两个相邻模数的特征标正交关系写出矩的有限移位公式，求出对角项与奇异级数模型共有的单窗中心。在Jiamin Li 与 Jianya Liu的算子构造下，固定条带参数 $c=1$，广义黎曼猜想与谱假设 S 蕴含每个固定实测试权的双窗矩差趋于零。无条件地，矩差趋零等价于一个显式的带符号素数对余项趋零。用短 Ramanujan 和替换一端或两端时，可计算相关的密度；两端同时保留真实算术残差时的抵消仍然开放。文末给出直接复算公式与样本。
+\end{abstract}
+\section{检验的对象与量词}
+以下 $\log$ 为自然对数。令 $q=2^\nu$，$d=q/2$，$L=\log q$，$Y_j=qL^j$（$j=1,2$）。固定实函数 $f\in C^\infty(\R)$，支撑在 $[1,2]$，包含端点处平坦的权。写 $\Lambda_o(n)=\log p$ 若 $n=p^a$、$p$ 为奇素数、$a\ge1$，其余整数处取零。本原指特征标的最小导子等于 $q$，奇指 $\chi(-1)=-1$。以 $\av_\chi$ 表示这个族的均匀平均。研究量为
+\begin{equation}\label{eq:target}
+ V_f(q,Y)=\frac1Y\av_\chi\left|\sum_n\Lambda_o(n)\chi(n)f(n/Y)\right|^2,\qquad
+ \Delta_f(q)=V_f(q,Y_2)-V_f(q,Y_1).
+\end{equation}
+$\nu\to\infty$ 时保持同一个 $f$。两个单窗矩各自可以增长；这里要求差的\emph{绝对}精度为 $o(1)$。第~\ref{sec:model} 节给出无条件归约，第~\ref{sec:spectral} 节说明它与 S 的关系。第~\ref{sec:sieve} 节计算带一个或两个筛权的项，第~\ref{sec:harm} 节给出仅涉及这两扇窗口的频率表示。所需的带符号估计列在开放问题~\ref{open}。原论文在 GRH 与附加谱假设下讨论所有充分大偶数的二素数表示；这里的必要条件只检验二的幂模数上指定的一族矩阵元。
+
+\section{本原奇族的有限投影}\label{sec:exact}
+令 $z_n=\Lambda_o(n)f(n/Y)$，$D_f(Y)=Y^{-1}\sum_n z_n^2$。当 $m$ 为 $q$ 或 $d$ 时，对奇整数 $u,v$，置
+\[
+ O_m(u,v)=\ind_{m\mid u-v}-\ind_{m\mid u+v},\qquad
+ \A_q(u,v)=2O_q(u,v)-O_d(u,v).
+\]
+\begin{lemma}\label{lem:exact}
+对 $\nu\ge3$，$\av_\chi\chi(u)\ol{\chi(v)}=\A_q(u,v)$。若 $T=Y/d$，则
+\begin{align}
+ A_t(Y)&=\frac1Y\sum_n z_n[2z_{n+td}-z_{td-n}],\nonumber\\
+ V_f(q,Y)&=D_f(Y)+\sum_{1\le t\le4T}(-1)^t A_t(Y).\label{eq:finite}
+\end{align}
+\end{lemma}
+\begin{proof}
+在所有特征标中用 $(1-\chi(-1))/2$ 取奇部，除以奇族大小 $\phi(m)/2$ 后得 $O_m$。模 $q$ 的非本原奇标恰为从模 $d$ 提升的奇标，共 $\phi(d)/2=q/8$ 个，等于本原奇标数。提升前后在奇数上取值相同，故两个归一化平均的线性组合给出 $\A_q$。在 $u-v=\pm td$ 和 $u+v=td$ 上，相应的整除系数为 $2\ind_{2\mid t}-1=(-1)^t$。差关系的两个方向等量，和关系自带负号。$u=v$ 只在差为零处贡献对角，因为 $d\nmid 2u$。两个端点都在 $[Y,2Y]$，故 $td\le4Y$。
+\end{proof}
+\paragraph{两种复算公式}
+置 $b_r=Y^{-1/2}\sum_{n\equiv r\bmod q}z_n$。对奇类取 $r,-r,r+d,d-r$ 的四元轨道，投影核在该轨道上是符号向量 $(1,-1,-1,1)$ 的外积，故
+\begin{equation}\label{eq:orbit}
+ V_f(q,Y)=\sum_{\substack{1\le r<q/4\\ r\ {\rm odd}}}
+ (b_r-b_{q-r}-b_{r+d}+b_{d-r})^2 .
+\end{equation}
+另一种办法使用 $e(x)=\exp(2\pi i x)$ 及 $P(a)=\sum_n z_n e(an/q)$。由 $2\sin u\sin v=\cos(u-v)-\cos(u+v)$ 和奇数 $a$ 上的几何级数，
+\[
+ V_f(q,Y)=\frac4{qY}\sum_{\substack{0\le a<q\\a\ {\rm odd}}}(\Im P(a))^2 .
+\]
+两式均保留反射配对。单窗的非负性对两窗之差没有符号限制。
+
+\section{模型中心与无条件归约}\label{sec:model}
+对偶数 $g>0$，令 $C_2=\prod_{p>2}(1-(p-1)^{-2})$，
+$\Sg(g)=2C_2\prod_{p\mid g,\,p>2}(p-1)/(p-2)$，乘积均取素数。置
+\begin{align*}
+ F(v)&=2\int f(x)f(x+v)\,dx-\int f(x)f(v-x)\,dx \quad(v\ge0),\\
+ \M_f(q,Y)&=\sum_{t\ge1}(-1)^t\Sg(td)F(t/T),\\
+ \E_f(q,Y)&=\sum_{1\le t\le4T}(-1)^t[A_t(Y)-\Sg(td)F(t/T)] .
+\end{align*}
+积分取遍实轴。$F(0)=2I_f$，其中 $I_f=\int f^2$。令 $J_f=\int f(x)^2\log x\,dx$（在 $[1,2]$ 积分），
+$b_F=\int_0^\infty[F(v)-F(0)\ind_{v<1}]\,dv/v$。
+\begin{theorem}\label{thm:model}
+写 $B_f=-b_F/2-(\gamma+\log\pi)I_f$，$\gamma$ 为欧拉常数。对两窗分别有
+\[
+ D_f(Y)+\M_f(q,Y)=I_f\log(q/2)+J_f+B_f+O_f(L^{-1/8}).
+\]
+因而 $\Delta_f(q)=\E_f(q,Y_2)-\E_f(q,Y_1)+O_f(L^{-1/8})$。
+\end{theorem}
+\begin{proof}
+对 $\sum_{p\le x}\log p$ 用带经典误差项的素数定理，再对 $\log x\, f(x/Y)^2$ 部分求和，得 $D_f(Y)=I_f\log Y+J_f+O_{f,A}(L^{-A})$（任取固定 $A>0$）。高次幂有 $O(\sqrt Y\log Y)$ 项，归一化贡献至多 $O_f(Y^{-1/2}\log^3Y)$。
+
+由于 $d$ 是二的幂，$\Sg(td)$ 只取决于 $t$ 的奇素因子。在 $\Re s>1$ 展开欧拉积，对偶数和减去奇数和后，
+\begin{align*}
+ \mathcal D(s)&=\sum_{t\ge1}(-1)^t\Sg(td)t^{-s}
+ =(2^{1-s}-1)\zeta(s)\zeta(1+s)H(s),\\
+ H(s)&=2C_2(1-2^{-1-s})
+ \prod_{p>2}\left(1+\frac{2p^{-s}-p^{-2s}}{p(p-2)}\right).
+\end{align*}
+具体地，$\Sg(td)/(2C_2)=\sum_{b\mid t}\mu^2(b)\ind_{2\nmid b}\prod_{p\mid b}(p-2)^{-1}$。奇数 $b$ 保留余因子的奇偶，遂得首行。新乘积在 $\Re s\ge-1/8$ 绝对收敛。逐因子计算 $H(0)=1$、$H'(0)=\log2$，再用 $\zeta(0)=-1/2$、$\zeta'(0)=-\log(2\pi)/2$ 得
+$\mathcal D(s)=-1/(2s)-(\gamma+\log\pi)/2+O(s)$。$s=1$ 的极点被交错因子消去。
+对 $\ft F(s)=\int_0^\infty F(v)v^{s-1}dv$，在 $s=0$ 附近有 $\ft F(s)=2I_f/s+b_F+O(s)$。将 $\M_f$ 写成 $T^s\mathcal D(s)\ft F(s)$ 的 Mellin 反演，移至 $\Re s=-1/8$；对 $F'$ 分部积分给竖线快速衰减，抵消 zeta 因子的多项式增长。零处留数给出 $-I_f\log T+B_f$，新线贡献 $O_f(T^{-1/8})$。代入 \eqref{eq:finite} 即得。
+\end{proof}
+
+
+\section{固定条带参数下的条件性推论}\label{sec:spectral}
+本节引用Jiamin Li 与 Jianya Liu的预印本 \cite{LL}。$\mathrm{GRH}(m)$ 表示导子整除 $m$ 的本原 Dirichlet $L$ 函数的非平凡零点均在 $\Re s=1/2$。该文在此条件下，在条带内全纯且具有平方可积边界值的 Hardy 空间上构造紧自伴算子 $T_{m,c}$。其残差核 $E_m=P_m-D_m-K_m$ 依次取奇标对数导数相关、算术对角及 Beta 密度核。本节始终固定 $c=1$，简记 $T_m=T_{m,1}$。
+\paragraph{外部谱假设 S（\cite{LL}，式 (1.7)）}
+预先固定正函数 $h(m)\to\infty$，使 $\eta_m=h(m)^2(\log m)^3/(m\Sg(m))$ 最终至多 $1/4$。原文要求对充分大且满足 $\mathrm{GRH}(m)$ 的偶数 $m$，谱函数 $X_m$ 在 $\Re z>1-\eta_m$ 内无零点。原文定理 6.1 在此假设下给出 $\|T_m\|\le\Sg(m)/(2h(m)\sqrt{1-\eta_m})$。以下只用这个范数界。
+\begin{theorem}[必要条件]\label{thm:necessary}
+设 $\nu\ge16$ 并假设 $\mathrm{GRH}(q)$。对 $Y=Y_1,Y_2$，存在向量 $v_{m,Y}$，$m=q,d$，满足 $\|v_{m,Y}\|^2\ll_f1$，且
+\begin{equation}\label{eq:op}
+ \E_f(q,Y)=2\langle T_qv_{q,Y},v_{q,Y}\rangle-
+              \langle T_dv_{d,Y},v_{d,Y}\rangle .
+\end{equation}
+若沿二幂序列满足上述 GRH，再假设 S，则
+$|\Delta_f(q)|\ll_f h(q)^{-1}+h(d)^{-1}+L^{-1/8}=o(1)$。
+\end{theorem}
+\begin{proof}
+令 $\alpha_m=1/\log m,\ \beta=1/8,\ \sigma=1/9$，$\Phi(u)=\sqrt u\, f(u)$，$W=\Phi-u\Phi'$。取对第一变量线性的内积，并以 $k_z$ 记点值向量。置 $\Psi(s)=(1+s)Y^s\ft\Phi(s)$，$v=(2\pi)^{-1}\int\ol{\Psi(\sigma+it)}k_{\sigma+it}\,dt$。两个模数均大于 $e^{10}$，该线处于各自条带内部；点值界和 Mellin 衰减保证积分收敛。由 \cite{LL} 引理 5.2 的 Fourier--Laplace 表示，边界范数的密度权为 $e^{2\alpha_m\tau}+e^{2\beta\tau}$。取对偶范数，用 $\ft W=(1+s)\ft\Phi$ 及 $\tau=-\log(Yu)$，得
+\[
+ \|v\|^2=\frac1{2\pi}\int_0^\infty
+ \frac{(Yu)^{2\alpha_m}|W(u)|^2}{1+(Yu)^{-2(\beta-\alpha_m)}}\,\frac{du}{u}.
+\]
+由于 $\log(2Y)/\log m$ 有界，两尺度的范数均一致有界。原文命题 5.4 的核矩阵元为 $E_m(s,\bar z)/[(1+s)(1+\bar z)]$。代入 $v$、反转第二个虚部后，矩阵元等于
+\[
+ (2\pi i)^{-2}\iint_{(\sigma),(\sigma)}
+ Y^{s+z}\ft\Phi(s)\ft\Phi(z)E_m(s,z)\,ds\,dz .
+\]
+对 $P_m$ 先在 $\Re s,\Re z>1/2$ 上展开，再按 \cite{LL} 第 7.1 节移线；固定 $m,Y$ 时，GRH 保证所经区域无对数导数极点。因 $n^{-1/2}\Phi(n/Y)=Y^{-1/2}f(n/Y)$，得到模 $m$ 全体奇标的归一化矩。$D_m$ 的绝对收敛级数逐项反演为 $D_f(Y)$。
+
+对 $K_m$ 用 \cite{LL} 式 (7.7)--(7.8)。具体地，写 $C(v)=\int f(x)f(x+v)dx$，$J(v)=\int f(x)f(v-x)dx$。把 $f(x)=x^{-1/2}\Phi(x)$ 作 Mellin 反演，对 $C$ 用 $y=x+v$、对 $J$ 用 $v=x+y$，所得 beta 积分分别是两项差核与一项和核的 Mellin 卷积。取 $w=s+z$，合并为
+\[
+ (2\pi i)^{-1}\int_{(2\sigma)}(Y/m)^w
+ \left(\sum_{\ell\ge1}\Sg(\ell m)\ell^{-w}\right)^{\!\rm cont}\ft F(w)\,dw ,
+\]
+其中上标表示从 $\Re w>1$ 延拓。因 $2\int_0^\infty C=\int_0^\infty J=(\int f)^2$，$\ft F(1)=0$；移回绝对收敛区时唯一可能的极点被消去（原文引理 4.3）。反演给出 $\sum_{\ell\ge1}\Sg(\ell m)F(\ell m/Y)$。这一步保留新支撑上的全部移位。两个模数按系数 $2,-1$ 相加，恰由引理~\ref{lem:exact} 得 \eqref{eq:op}。以范数估计矩阵元，注意 $\Sg(q)=\Sg(d)=2C_2$，再用定理~\ref{thm:model} 作差即成。
+\end{proof}
+因此在相应 GRH 下，若某个固定 $f$ 和某个 $\epsilon>0$ 满足 $|\Delta_f(2^\nu)|\ge\epsilon$ 无穷多次，则 S 失败。即使所有这些 $f$ 的检验均通过，其他模数及 Hardy 空间中一般单位向量的范数控制仍须另证。原文附录 A 讨论的 $c$ 依赖在本推论中一直保留；取极限的是 $\nu$。
+
+\section{带一个筛权的相关与剩余的双残差}\label{sec:sieve}
+用有限个同余条件近似素数权，可以具体看到哪里仍需要有关两个素数的输入。令 $R=\lfloor q^{1/3}\rfloor$，$c_r(n)=\sum_{a\bmod r,\,(a,r)=1}e(an/r)$，$\mu$ 为 Möbius 函数。定义
+\[
+ \lambda_R(n)=2\ind_{2\nmid n}\sum_{\substack{r\le R\\2\nmid r}}
+       \frac{\mu(r)c_r(n)}{\phi(r)},\qquad u_R(n)=\Lambda_o(n)-\lambda_R(n)
+ \quad(n\ge1).
+\]
+把 $A_t(Y)$ 极化为 $A_t(b,c;Y)$，即 \eqref{eq:finite} 中每个乘积 $z_nz_m$ 换为 $b(n)c(m)f(n/Y)f(m/Y)$，非正端点的权为零。置 $H_Y(b,c)=\sum_{1\le t\le4T}(-1)^t A_t(b,c;Y)$。
+\begin{theorem}\label{thm:sieve}
+对 $(b,c)=(\Lambda_o,\lambda_R),(\lambda_R,\Lambda_o),(\lambda_R,\lambda_R)$ 和任意固定 $A>0$，两窗分别满足
+\[
+ H_Y(b,c)=\M_f(q,Y)+O_{f,A}(L^{-A}).
+\]
+于是无条件地
+$\Delta_f(q)=H_{Y_2}(u_R,u_R)-H_{Y_1}(u_R,u_R)+O_f(L^{-1/8})$。
+\end{theorem}
+\begin{proof}
+每一配对线有形式 $m=\pm n+g$，其中 $|g|=td>0$；交换端点只改变方向或移位的符号。线上的平滑权 $f(n/Y)f(m/Y)$ 的上确界与总变差均为 $O_f(1)$。由 $c_r(n)=\sum_{a\mid(r,n)}a\mu(r/a)$ 有
+\[
+ \lambda_R(n)=2\ind_{2\nmid n}\sum_{a\mid n}\alpha_a,\qquad
+ \alpha_a=\frac{\mu(a)a}{\phi(a)}
+ \sum_{\substack{s\le R/a\\(s,2a)=1}}\frac{\mu^2(s)}{\phi(s)}
+ \quad(a\le R,\ a\ {\rm odd}).
+\]
+其余系数为零。由 $\sum_{s\le x}1/\phi(s)\ll\log(2x)$ 及 $a/\phi(a)\ll\log(2a)$，有 $\max|\alpha_a|\ll\log^2(2R)$；前一界亦可由 $s/\phi(s)=\sum_{j\mid s}\mu^2(j)/\phi(j)$ 求和得到。
+
+两端用筛权时，对奇数的两个除数条件以中国剩余定理合并；可解时得到模 $2[a,b]$ 的单个类。每个类上以积分替换求和误差 $O_f(1)$，总归一化误差 $O_f(R^2\log^4(2R)/Y)$。主项等于两权在完整周期上的乘积均值乘测试积分。用指数和展开，该均值只在两个既约频率的分母相同且分子相消时保留。奇数支撑贡献 $1/2$，两个权的系数贡献 $4$，留下
+\[
+ \Sg_R(g)=2\sum_{\substack{r\le R\\2\nmid r}}\mu^2(r)c_r(g)/\phi(r)^2.
+\]
+
+一端用 $\Lambda_o$ 时，展开另一端的除数权，每个奇数 $a$ 规定 $n$ 的一个模 $a$ 剩余类。对可逆类用 Bombieri--Vinogradov 定理的最大部分和形式 \cite{V}，取 $X=2Y$。因 $R=q^{1/3}\le\sqrt X/(\log X)^B$ 对每个固定 $B$ 最终成立，即使乘 $\max|\alpha_a|$ 并作部分求和，归一化误差仍为 $O_{f,A}(L^{-A})$，可预先增大指数。删除 $2$ 的幂每类至多损失 $O(\log X)$ 的未归一化权；非可逆类的 $\Lambda$ 只来自底数整除 $a$ 的素数幂，每类至多 $O(\log^2 X)$。这些误差连同系数的总和为 $O_f(R\log^4 X/Y)$。主项可按原 Ramanujan 分母算：在模奇数 $r$ 的可逆类上平均 $c_r(\pm n+g)$ 得 $\mu(r)c_r(g)/\phi(r)$，代回即为同一 $\Sg_R(g)$。
+
+最后，$\Sg_R(g)$ 的无限级数由欧拉乘积等于 $\Sg(g)$：奇素数 $p\mid g$ 时局部因子为 $1+1/(p-1)$，否则为 $1-1/(p-1)^2$。因为 $(r,g)=(r,t)\le t$，由 $|c_r(g)|\le(r,g)$ 及 $\phi(r)\gg_\epsilon r^{1-\epsilon}$，尾部为 $O_\epsilon(tR^{-1+2\epsilon})$。每窗仅有 $O(L^2)$ 条线，所有幂次节省均可吸收这些对数因子。叠加两条有向差线、一条反射线的积分，就得到 $F(t/T)$。双线性展开 $H_Y(u_R,u_R)$，用引理~\ref{lem:exact} 和定理~\ref{thm:model} 作差，得末式。
+\end{proof}
+\section{原双窗的奇次谐波}\label{sec:harm}
+以下给出同一开放问题的频率形式。连续模型的首项只落在两个径向频率上，每个与之比较的真实系数都可由有限和计算。令 $H=\log L$，$a=2$。用坐标 $r=\log(n/m)$、$s=\log(\sqrt{nm}/q)/H$。取光滑偶函数 $\kappa$ 支撑在 $[-1,1]$，在 $[-\log2,\log2]$ 等于 $1$；取光滑偶函数 $\lambda$ 支撑在 $[-2/3,2/3]$ 且 $\sum_{j\in\Z}\lambda(x+j)=1$（可用正光滑鼓包除以其平移和）。定义
+\[
+ \eta_0(x)=\lambda(x)\cos(\pi x),\qquad \eta(s)=\eta_0(s-1)+\eta_0(s-2).
+\]
+对整数 $k,\ell$ 定义与 $f$ 无关的有限系数
+\[
+ S_q(k,\ell)=\sum_{\substack{n,m\ge1\ {\rm odd}\\ n\ne m}}
+ \frac{\Lambda_o(n)\Lambda_o(m)}{\sqrt{nm}}\,\A_q(n,m)
+ \kappa(r)\eta(s)e^{i\pi(kr/a+\ell s)} .
+\]
+设 $G(z)=e^{z/2}f(e^z)$，对充分大的 $q$ 定义
+\[
+ c_{k,H}(\xi)=\frac1{2a}\int_{-a}^a\int_\R
+ \frac{G(z+r/2)G(z-r/2)}{\cos(\pi z/H)}
+ e^{-i\pi kr/a-i\xi z}\,dz\,dr .
+\]
+只在分子支撑上作除法，那里 $0\le z\le\log2$。
+\begin{theorem}\label{thm:harm}
+对任意固定 $A>0$，无条件地有
+\begin{equation}\label{eq:harm}
+ \Delta_f(q)=\frac1H\sum_{k\in\Z}\sum_{\ell\ {\rm odd}}
+ c_{k,H}(\pi\ell/H)
+ \left[S_q(k,\ell)+\frac{H^2}{2}\ind_{|\ell|=1}\right]+O_{f,A}(L^{-A}).
+\end{equation}
+\end{theorem}
+\begin{proof}
+固定 $r$，记上式积分内除以余弦后的积为 $B(r,z)$（不含指数）。将 $B(r,H(s-j))$ 按所有整数中心 $j$ 以系数 $(-1)^j$ 相加，所得函数以 $2$ 为周期。乘回 $\eta(s)$ 后只剩 $j=1,2$，因为各中心的实际半宽至多 $\log2/H<1/3$，此区间上 $\lambda=1$。两窗的符号依次为负、正。乘回 $\kappa(r)$ 也不改变原权。对 $r$ 取周期 $2a$，对 $s$ 取周期 $2$ 的 Fourier 展开；两个中心给因子 $(1-(-1)^\ell)/(2H)$。再用
+$(nm)^{-1/2}G(z+r/2)G(z-r/2)=Y_j^{-1}f(n/Y_j)f(m/Y_j)$，其中 $z=H(s-j)$，即得非对角部分。光滑性和分部积分给
+$|c_{k,H}(\xi)|\ll_{f,M}(1+|k|+|\xi|)^{-M}$，故对固定 $q$ 可逐项求和。对角之差为 $HI_f+O_{f,A}(L^{-A})$。在 $r=0$ 对 $k$ 反演，两指数 $e^{\pm i\pi z/H}$ 之和正好消去余弦分母，故 $\sum_k(c_{k,H}(\pi/H)+c_{k,H}(-\pi/H))=2I_f$。合并得 \eqref{eq:harm}。
+\end{proof}
+\paragraph{连续模型中的首谐波}
+为明确“模型系数”的含义，在每条 $n-m=\pm td$、$n+m=td$ 上，把离散双端权换成密度 $\Sg(td)$，对正实端点沿 $dn$ 积分（$m$ 由直线决定）；保留 $\A_q$ 所给符号以及 $(nm)^{-1/2}\kappa(r)\eta(s)$ 和指数。记所得量为 $M_q(k,\ell)$。
+\begin{lemma}\label{lem:harmmodel}
+对奇数 $\ell$，某个绝对常数 $C$ 满足
+\[
+ M_q(k,\ell)=-\frac{H^2}{2}\ind_{|\ell|=1}
+       +O_{\kappa,\lambda}\big(HL^{-1/24}(1+|k|+|\ell|/H)^C\big).
+\]
+\end{lemma}
+\begin{proof}
+写 $P=\sqrt{nm}$，则 $dn\,dm/P=dP\,dr$。两类移位长度分别为 $P u(r),P v(r)$，其中 $u(r)=2|\sinh(r/2)|$，$v(r)=2\cosh(r/2)$。沿线积分等价于对 $dn\,dm$ 施加长度等于 $td$ 的约束，因其对 $m$ 的导数绝对值为 $1$。代入 $P=td/u$ 或 $td/v$ 并保留雅可比因子 $1/u$ 或 $1/v$。对径向权按 $P/q$ 作 Mellin 反演，所得单积分在 $\Re w>1$ 的被积函数为 $2^w\mathcal D(w)B_k(w)J_\ell(w)$，其中
+\begin{align*}
+ B_k(w)&=\int\kappa(r)e^{i\pi kr/a}\big[u(r)^{w-1}-v(r)^{w-1}\big]\,dr,\\
+ J_\ell(w)&=H\int\eta(s)e^{i\pi\ell s+Hws}\,ds .
+\end{align*}
+在 $r=0$ 附近扣除 $\ind_{|r|<1/2}|r|^{w-1}$，由 $u(r)=|r|(1+O(r^2))$ 得 $B_k(w)=2/w+$ 全纯项（$\Re w>-1/2$），在新线 $\Re w=-1/8$ 有关于 $|k|+|\Im w|$ 的多项式界。由第~\ref{sec:model} 节，$2^w\mathcal D(w)B_k(w)$ 的二重极点系数为 $-1$。对奇数 $\ell$，两平移给 $J_\ell(0)=0$；故留数为
+\[
+ -J'_\ell(0)=-H^2\int\lambda(x)\cos(\pi x)e^{i\pi\ell x}dx
+            =-\tfrac12H^2\ind_{|\ell|=1}.
+\]
+末步用 $\lambda$ 的整数平移和恒等于 $1$，取其整数 Fourier 系数。新线上 $\eta$ 的支撑满足 $s\ge1/3$，对振荡指数分部积分得
+$|J_\ell(w)|\ll_N H L^{-1/24}(1+|\Im w+\pi\ell/H|)^{-N}$（振荡频率小时直接取绝对值）。这控制了新线积分。
+\end{proof}
+引理的主项只评价连续密度。式 \eqref{eq:harm} 允许不同真实系数之间抵消；逐个系数逼近该主项只是可能的充分途径，还需控制频率尾部。
+
+\clearpage
+\section{开放问题与有限复算}
+\begin{question}\label{open}
+对每个固定的上述 $f$，是否有
+\[
+ \lim_{\nu\to\infty}\big[\E_f(2^\nu,Y_2)-\E_f(2^\nu,Y_1)\big]=0\,?
+\]
+尤其，在仅假设导子整除这些 $2^\nu$ 的 Dirichlet $L$ 函数满足 GRH 时，这个结论能否推出？
+\end{question}
+定理~\ref{thm:model} 证明此问在同一假设下与 $\Delta_f(q)\to0$ 等价。定理~\ref{thm:sieve} 说明所缺的是两端均为 $u_R$ 的非对角相关在两窗间的带符号总差。若希望只写普通素数，在初始真实非对角和中去掉高次幂的代价为 $o(1)$：每个高次幂端点至多有 $O(1+Y/q)$ 个核非零的伙伴，因而归一化误差至多 $O_f((1+Y/q)Y^{-1/2}\log^3Y)$。这项删除没有估计余下素数对的符号。
+
+取 $1<x<2$ 时 $f(x)=\exp(4-1/((x-1)(2-x)))$，其余处为零。表~\ref{tab:num} 使用 \eqref{eq:orbit} 的等价剩余类计算，保留全部奇素数幂。$\nu=10$ 时脚本还以 \eqref{eq:finite} 的位移和交叉核对。小模数仅检验有限恒等式；定理~\ref{thm:necessary} 的双模数条带条件自 $\nu=16$ 起成立。
+\begin{table}[h]
+\centering
+\caption{同一测试权的完整矩差（四舍五入）}\label{tab:num}
+\begin{tabular}{c r@{\qquad}c r@{\qquad}c r}
+\toprule
+$\nu$ & $\Delta_f$ & $\nu$ & $\Delta_f$ & $\nu$ & $\Delta_f$\\
+\midrule
+10 & $+0.119631$ & 12 & $-0.285240$ & 14 & $-0.153181$\\
+11 & $-0.233126$ & 13 & $+0.005626$ & 15 & $-0.140298$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{版本与工具说明}
+本文为 v1 研究预印本，未经独立同行评审。使用 OpenAI Codex 辅助探索推导、整理证明、生成排版源码及复算数值。原论文的谱构造作为外部输入。本文的结论止于上述必要条件和算术归约，完整抵消及谱假设 S 均留待证明。
+\begin{thebibliography}{9}
+\bibitem{LL} Jiamin Li and Jianya Liu. \emph{A Conditional Proof of the Goldbach Conjecture}. 山东大学，2026 年 11 月 13 日发布的预印本。见第 4--7 节及附录 A。\url{https://mrc.sdu.edu.cn/info/1018/2193.htm}
+\bibitem{V} R. C. Vaughan. \emph{The Bombieri--Vinogradov Theorem}. 第 1 节，特别是最大部分和形式。\url{https://personal.science.psu.edu/rcv4/Bombieri.pdf}
+\end{thebibliography}
+\end{document}
