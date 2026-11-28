@@ -1,8 +1,8 @@
-# Two-Window Second Moments for Primitive Odd Characters Modulo Powers of Two
+# 二的幂模数上本原奇特征标的双窗口二阶矩<br>Two-Window Second Moments for Primitive Odd Characters Modulo Powers of Two
 
 **moe · v1 · November 28, 2026**
 
-A Necessary Condition for Spectral Hypothesis S and Its Arithmetic Reduction
+谱假设 S 的一个必要条件及其算术归约<br>A Necessary Condition for Spectral Hypothesis S and Its Arithmetic Reduction
 
 | Edition | PDF | LaTeX source |
 |---|---|---|
