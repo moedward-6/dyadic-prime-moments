@@ -10,7 +10,7 @@ url: "https://github.com/moedward-6/dyadic-prime-moments/releases/tag/v1"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.24628803"
-    description: "Zenodo archive of the GitHub v1 source snapshot"
+    description: "DOI of the archived v1 preprint"
   - type: doi
     value: "10.5281/zenodo.24628802"
     description: "Concept DOI for all archived versions"
@@ -20,5 +20,6 @@ preferred-citation:
   authors:
     - family-names: moe
   year: 2026
+  doi: "10.5281/zenodo.24628803"
   url: "https://github.com/moedward-6/dyadic-prime-moments/releases/tag/v1"
   notes: "Research preprint, v1. Chinese edition title: 二的幂模数上本原奇特征标的双窗口二阶矩：谱假设 S 的一个必要条件及其算术归约."

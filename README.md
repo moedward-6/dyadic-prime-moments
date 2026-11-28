@@ -2,7 +2,7 @@
 
 [![Reproduce the preprint](https://github.com/moedward-6/dyadic-prime-moments/actions/workflows/reproduce.yml/badge.svg)](https://github.com/moedward-6/dyadic-prime-moments/actions/workflows/reproduce.yml)
 
-**moe · v1 · November 28, 2026** · [v1 Release / 定稿附件](https://github.com/moedward-6/dyadic-prime-moments/releases/tag/v1) · [v1 source archive / 源码存档 DOI](https://doi.org/10.5281/zenodo.24628803)
+**moe · v1 · November 28, 2026** · [v1 Release / 定稿附件](https://github.com/moedward-6/dyadic-prime-moments/releases/tag/v1) · [v1 preprint DOI / 预印本版本 DOI](https://doi.org/10.5281/zenodo.24628803)
 
 [All versions / 最新归档版本](https://doi.org/10.5281/zenodo.24628802)
 
@@ -31,7 +31,7 @@ moe. *Two-Window Second Moments for Primitive Odd Characters Modulo Powers of Tw
 
 moe.《二的幂模数上本原奇特征标的双窗口二阶矩：谱假设 S 的一个必要条件及其算术归约》. 研究预印本，v1，2026-11-28。
 
-The DOI identifies the GitHub v1 source archive. The release PDFs are the original v1 files. The original v1 PDFs contain six numerical rows. The GitHub main branch contains post-v1 reproducibility updates and the expanded fifteen-row table. / DOI 指向 GitHub v1 源码归档，Release 附件为只有六行数据的原始 v1 PDF，主分支含后续复现改进和扩展至十五行的表格。
+Zenodo lists this record as a Preprint. The version DOI identifies the archived v1 package, which includes both original PDFs with six numerical rows. The GitHub main branch contains post-v1 reproducibility updates and the expanded fifteen-row table. / Zenodo 将该记录列为预印本。版本 DOI 指向原始 v1 归档包，其中的中英文 PDF 与 Release 附件均为六行数据版，主分支含后续复现改进和扩展至十五行的表格。
 
 ## Build and reproduce / 编译与复算
 
